@@ -10,6 +10,26 @@ drive a low-cost robot better than the standard Nav2 controllers?
   evaluation on 20 fixed maps, and a ROS 2 Jazzy node (`rl_agent`) that runs the trained policy
   on `/scan` + `/goal_pose` → `/cmd_vel`.
 
+## Results so far
+
+![Paths driven by the trained controller on the 20 fixed test maps](docs/test_maps_120k.png)
+
+These are preliminary results from a **120k-step** training run, about a quarter of the
+planned 500k. The deterministic policy was tested once on each of the 20 fixed test maps,
+none of which it saw in training:
+
+| Map type | Reached goal |
+|---|---|
+| Open room | 4 / 4 |
+| Boxes | 6 / 6 |
+| Tight spaces (doorways, narrow gaps) | 4 / 6 |
+| Moving obstacles | 2 / 4 |
+| **Total** | **16 / 20 (80 %)**: 2 crashes, 2 timeouts |
+
+Successful runs took 12.2 s on average, with paths only 1.07× the straight-line distance.
+The curriculum moved from open rooms to boxes at 41k steps and to tight spaces at 83k.
+The target before moving to Gazebo is 90 % or more.
+
 ## Quick start
 
 ```bash
@@ -22,3 +42,7 @@ python evaluate.py runs/<run>/best_model.zip --plot results/
 
 See [`CODES/README.md`](CODES/README.md) for training options, the robot profiles (`--robot report`
 or `--robot gazebo`), and how to run the policy in Gazebo or on the robot.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
