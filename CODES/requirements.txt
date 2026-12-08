@@ -1,0 +1,12 @@
+# Training / evaluation (installed into ../.venv by setup_venv.sh)
+# PyTorch is installed first from the CPU wheel index (see setup_venv.sh);
+# the network is tiny, so a GPU gives little speed-up for SAC here.
+torch
+stable-baselines3>=2.3
+gymnasium>=1.0
+numpy
+tensorboard
+matplotlib
+tqdm
+rich
+pytest

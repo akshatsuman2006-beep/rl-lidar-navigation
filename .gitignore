@@ -1,0 +1,17 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# training outputs (large; share chosen models separately)
+CODES/runs/
+CODES/results/
+
+# colcon
+CODES/ros2_ws/build/
+CODES/ros2_ws/install/
+CODES/ros2_ws/log/
+
+# trained policy copied in for the ROS package
+CODES/ros2_ws/src/rl_agent/models/*.npz

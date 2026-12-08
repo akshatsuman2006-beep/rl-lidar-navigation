@@ -1,0 +1,22 @@
+rl_agent:
+  ros__parameters:
+    # policy_path: /absolute/path/to/best_policy.npz   # default: share/rl_agent/models/policy.npz
+    scan_topic: /scan
+    goal_topic: /goal_pose
+    cmd_vel_topic: /cmd_vel
+    base_frame: base_link
+    use_stamped: false          # true if the base controller expects TwistStamped
+    control_rate: 5.0           # Hz, matches the 0.2 s training step
+    goal_tolerance: 0.2
+    max_goal_distance: 10.0     # must match training
+    safety_stop_distance: 0.2   # m in front of the body (Section 5.8)
+    front_offset: -1.0          # m, base_link to front of body; -1 = from the policy file
+                                # (0.14 report robot, 0.30 Gazebo URDF)
+    safety_half_angle_deg: 30.0
+    scan_timeout: 0.5
+    # LiDAR pose in base_frame; leave unset to read it from tf (base_link -> lidar_link).
+    # The scan is moved to the robot centre, where the 2D simulator's LiDAR sits.
+    # lidar_x_offset: 0.15
+    # lidar_y_offset: 0.0
+    # lidar_yaw_offset: 0.0
+    speed_scale: 1.0            # e.g. 0.5 for the first runs on the real robot
